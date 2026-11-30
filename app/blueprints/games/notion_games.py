@@ -125,6 +125,10 @@ def is_duplicate_submission(player_id: str, game_number: int) -> bool:
                 {
                     "property": "Redive",
                     "checkbox": {"does_not_equal": True}
+                },
+                {
+                    "property": "Endless",
+                    "checkbox": {"does_not_equal": True}
                 }
             ]
         }
@@ -150,11 +154,12 @@ def save_krillion_result(player_id: str, parsed_data: dict) -> dict:
     """
     client = _get_client()
     logger.debug(
-        "Saving Krillion #%d to Notion (player_id=%s, score=%d, redive=%s)",
+        "Saving Krillion #%d to Notion (player_id=%s, score=%d, redive=%s, endless=%s)",
         parsed_data["game"],
         player_id,
         parsed_data["score"],
         parsed_data["redive"],
+        parsed_data["endless"]
     )
 
     new_page_payload = {
@@ -174,6 +179,9 @@ def save_krillion_result(player_id: str, parsed_data: dict) -> dict:
             },
             "Redive": {
                 "checkbox": parsed_data["redive"]
+            },
+            "Endless": {
+                "checkbox": parsed_data["endless"]
             },
             "1": {"select": {"name": parsed_data["positions"]["1"]}},
             "2": {"select": {"name": parsed_data["positions"]["2"]}},

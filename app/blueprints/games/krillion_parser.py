@@ -28,9 +28,12 @@ def parse_krillion_text(raw_text: str) -> dict:
         raise ValueError("Could not find Krillion game number in text.")
     game_number = int(game_match.group(1))
 
-    # 2. Extract Re Dive Status
+    # 2. Extract any extra statuses
     # Looks for '⟲' to indicate a "Redive"
     redive = bool(re.search(r'⟲', raw_text))
+
+    # Looks for '⟲' to indicate a "Redive"
+    endless = bool(re.search(r'∞', raw_text))
 
     # 3. Extract Score
     # Looks for a standalone number on its own line (usually line 2)
@@ -70,6 +73,7 @@ def parse_krillion_text(raw_text: str) -> dict:
         "game": game_number,
         "score": score,
         "redive": redive,
+        "endless": endless,
         "positions": {
             "1": emojis[0],
             "2": emojis[1],
@@ -81,10 +85,11 @@ def parse_krillion_text(raw_text: str) -> dict:
         },
     }
     logger.debug(
-        "Parsed Krillion #%d: score=%d, redive=%s, positions=%s",
+        "Parsed Krillion #%d: score=%d, redive=%s, endless=%s, positions=%s",
         game_number,
         score,
         redive,
+        endless,
         emojis,
     )
     return parsed

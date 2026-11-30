@@ -58,11 +58,9 @@ def submit_krillion():
         # Save to Notion
         result = save_krillion_result(player_id, parsed_data)
         logger.info(
-            "Recorded Krillion #%d for player=%r (score=%d, redive=%s, page_id=%s)",
+            "Recorded Krillion #%d for player=%r (page_id=%s)",
             game_number,
             player_name,
-            parsed_data["score"],
-            parsed_data["redive"],
             result.get("id"),
         )
 
